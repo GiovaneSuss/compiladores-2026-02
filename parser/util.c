@@ -192,7 +192,7 @@ void printTree(TreeNode * tree)
                 printf("Atribuição\n");
                 break;
             case AtivacaoK:
-                printf("Ativação de função\n");
+                printf("Ativação de função %s\n", tree->attr.name);
                 break;
             default:
                 printf("Tipo de nó desconhecido\n");

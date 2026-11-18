@@ -1,5 +1,6 @@
+#line 1 "lexer/lex.yy.c"
 
-#line 2 "lex.yy.c"
+#line 3 "lexer/lex.yy.c"
 
 #define  YY_INT_ALIGNED short int
 
@@ -479,49 +480,19 @@ int yy_flex_debug = 0;
 #define YY_MORE_ADJ 0
 #define YY_RESTORE_YY_MORE_OFFSET
 char *yytext;
-#line 1 "lexer.l"
-#line 2 "lexer.l"
+#line 1 "lexer/lexer.l"
+#line 2 "lexer/lexer.l"
 #include <stdlib.h>
 #include <stdio.h>
-
-#define ID  300
-#define NUM 301
-
-#define SOM 302
-#define SUB 303
-#define MUL 304
-#define DIV 305
-#define MEN_Q 306
-#define MEN_IG_Q 307
-#define MAI_Q 308
-#define MAI_IG_Q 309
-#define IGL 310
-#define DIF 311
-#define ATR 312
-#define PEV 313
-#define VIR 314
-#define PAR_ESQ 315
-#define PAR_DIR 316
-#define COL_ESQ 317
-#define COL_DIR 318
-#define CHV_ESQ 319
-#define CHV_DIR 320
-
-#define FIM 323
-#define ERR 324
-
-#define ELSE 325
-#define IF 326
-#define INT 327
-#define RETURN 328
-#define VOID 329
-#define WHILE 330
-
-#define QBR_LIN 331
+#include "util.h"
+#define YYSTYPE TreeNode *
+#include "parser.tab.h"
 
 int line = 1;
-#line 523 "lex.yy.c"
-#line 524 "lex.yy.c"
+
+extern int erros_lexicos;
+#line 494 "lexer/lex.yy.c"
+#line 495 "lexer/lex.yy.c"
 
 #define INITIAL 0
 
@@ -738,9 +709,9 @@ YY_DECL
 		}
 
 	{
-#line 46 "lexer.l"
+#line 16 "lexer/lexer.l"
 
-#line 743 "lex.yy.c"
+#line 714 "lexer/lex.yy.c"
 
 	while ( /*CONSTCOND*/1 )		/* loops until end-of-file is reached */
 		{
@@ -799,177 +770,180 @@ do_action:	/* This label is used only to access EOF actions. */
 
 case 1:
 YY_RULE_SETUP
-#line 47 "lexer.l"
+#line 17 "lexer/lexer.l"
 return ELSE;
 	YY_BREAK
 case 2:
 YY_RULE_SETUP
-#line 48 "lexer.l"
+#line 18 "lexer/lexer.l"
 return IF;
 	YY_BREAK
 case 3:
 YY_RULE_SETUP
-#line 49 "lexer.l"
+#line 19 "lexer/lexer.l"
 return INT;
 	YY_BREAK
 case 4:
 YY_RULE_SETUP
-#line 50 "lexer.l"
+#line 20 "lexer/lexer.l"
 return RETURN;
 	YY_BREAK
 case 5:
 YY_RULE_SETUP
-#line 51 "lexer.l"
+#line 21 "lexer/lexer.l"
 return VOID;
 	YY_BREAK
 case 6:
 YY_RULE_SETUP
-#line 52 "lexer.l"
+#line 22 "lexer/lexer.l"
 return WHILE;
 	YY_BREAK
 case 7:
 YY_RULE_SETUP
-#line 54 "lexer.l"
-return ID;
+#line 24 "lexer/lexer.l"
+{ yylval = newExpNode(IdK);
+                              yylval->attr.name = copyString(yytext);
+                              return ID; }
 	YY_BREAK
 case 8:
 YY_RULE_SETUP
-#line 55 "lexer.l"
-return NUM;
+#line 27 "lexer/lexer.l"
+{ yylval = newExpNode(ConstK);
+                              yylval->attr.val = atoi(yytext);
+                              return NUM; }
 	YY_BREAK
 case 9:
 /* rule 9 can match eol */
 YY_RULE_SETUP
-#line 57 "lexer.l"
+#line 31 "lexer/lexer.l"
 { int i; for (i = 0; yytext[i]; i++) if (yytext[i] == '\n') line++; }
 	YY_BREAK
 case 10:
 /* rule 10 can match eol */
 YY_RULE_SETUP
-#line 58 "lexer.l"
-{ printf("ERRO lexico na linha %d: comentario nao fechado\n", line); }
+#line 32 "lexer/lexer.l"
+{ int i; printf("ERRO LÉXICO: comentário não fechado LINHA: %d\n", line); erros_lexicos++;
+                               for (i = 0; yytext[i]; i++) if (yytext[i] == '\n') line++; }
 	YY_BREAK
 case 11:
 YY_RULE_SETUP
-#line 61 "lexer.l"
+#line 36 "lexer/lexer.l"
 return SOM;
 	YY_BREAK
 case 12:
 YY_RULE_SETUP
-#line 62 "lexer.l"
+#line 37 "lexer/lexer.l"
 return SUB;
 	YY_BREAK
 case 13:
 YY_RULE_SETUP
-#line 63 "lexer.l"
+#line 38 "lexer/lexer.l"
 return MUL;
 	YY_BREAK
 case 14:
 YY_RULE_SETUP
-#line 64 "lexer.l"
+#line 39 "lexer/lexer.l"
 return DIV;
 	YY_BREAK
 case 15:
 YY_RULE_SETUP
-#line 65 "lexer.l"
+#line 40 "lexer/lexer.l"
 return MEN_Q;
 	YY_BREAK
 case 16:
 YY_RULE_SETUP
-#line 66 "lexer.l"
+#line 41 "lexer/lexer.l"
 return MEN_IG_Q;
 	YY_BREAK
 case 17:
 YY_RULE_SETUP
-#line 67 "lexer.l"
+#line 42 "lexer/lexer.l"
 return MAI_Q;
 	YY_BREAK
 case 18:
 YY_RULE_SETUP
-#line 68 "lexer.l"
+#line 43 "lexer/lexer.l"
 return MAI_IG_Q;
 	YY_BREAK
 case 19:
 YY_RULE_SETUP
-#line 69 "lexer.l"
+#line 44 "lexer/lexer.l"
 return IGL;
 	YY_BREAK
 case 20:
 YY_RULE_SETUP
-#line 70 "lexer.l"
+#line 45 "lexer/lexer.l"
 return DIF;
 	YY_BREAK
 case 21:
 YY_RULE_SETUP
-#line 71 "lexer.l"
+#line 46 "lexer/lexer.l"
 return ATR;
 	YY_BREAK
 case 22:
 YY_RULE_SETUP
-#line 72 "lexer.l"
+#line 47 "lexer/lexer.l"
 return PEV;
 	YY_BREAK
 case 23:
 YY_RULE_SETUP
-#line 73 "lexer.l"
+#line 48 "lexer/lexer.l"
 return VIR;
 	YY_BREAK
 case 24:
 YY_RULE_SETUP
-#line 74 "lexer.l"
+#line 49 "lexer/lexer.l"
 return PAR_ESQ;
 	YY_BREAK
 case 25:
 YY_RULE_SETUP
-#line 75 "lexer.l"
+#line 50 "lexer/lexer.l"
 return PAR_DIR;
 	YY_BREAK
 case 26:
 YY_RULE_SETUP
-#line 76 "lexer.l"
+#line 51 "lexer/lexer.l"
 return COL_ESQ;
 	YY_BREAK
 case 27:
 YY_RULE_SETUP
-#line 77 "lexer.l"
+#line 52 "lexer/lexer.l"
 return COL_DIR;
 	YY_BREAK
 case 28:
 YY_RULE_SETUP
-#line 78 "lexer.l"
+#line 53 "lexer/lexer.l"
 return CHV_ESQ;
 	YY_BREAK
 case 29:
 YY_RULE_SETUP
-#line 79 "lexer.l"
+#line 54 "lexer/lexer.l"
 return CHV_DIR;
 	YY_BREAK
 case 30:
 /* rule 30 can match eol */
 YY_RULE_SETUP
-#line 80 "lexer.l"
-return QBR_LIN;
+#line 55 "lexer/lexer.l"
+{ line++; };
 	YY_BREAK
 case 31:
 YY_RULE_SETUP
-#line 81 "lexer.l"
+#line 56 "lexer/lexer.l"
 /* ignora espacos e tabs */
-	YY_BREAK
-case YY_STATE_EOF(INITIAL):
-#line 83 "lexer.l"
-return FIM;
 	YY_BREAK
 case 32:
 YY_RULE_SETUP
-#line 84 "lexer.l"
-return ERR;
+#line 58 "lexer/lexer.l"
+{ printf("ERRO LÉXICO: caractere inválido '%s' LINHA: %d\n", yytext, line); erros_lexicos++;};
 	YY_BREAK
 case 33:
 YY_RULE_SETUP
-#line 85 "lexer.l"
+#line 60 "lexer/lexer.l"
 ECHO;
 	YY_BREAK
-#line 972 "lex.yy.c"
+#line 944 "lexer/lex.yy.c"
+case YY_STATE_EOF(INITIAL):
+	yyterminate();
 
 	case YY_END_OF_BUFFER:
 		{
@@ -1972,32 +1946,7 @@ void yyfree (void * ptr )
 
 #define YYTABLES_NAME "yytables"
 
-#line 85 "lexer.l"
+#line 60 "lexer/lexer.l"
 
 
-int main(int argc, char *argv[])
-{
-  int token;
-  FILE *f_in;
-
-  if (argc == 2)
-  {
-    if(f_in = fopen(argv[1],"r"))  yyin = f_in;
-    else  perror(argv[0]);
-  }
-  else  yyin = stdin;
-  while ((token=yylex())!=FIM)
-  {
-    switch(token)
-    {
-      case QBR_LIN:   line++;    break;
-
-      case ERR:       printf("ERRO lexico na linha %d: caractere invalido '%s'\n", line, yytext);    break;
-
-      default:        break;
-    }
-  }
-  return(0);
-}
-
-
+int yywrap(void) { return 1; }

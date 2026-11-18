@@ -28,7 +28,7 @@ static TreeNode * finalTree;
 %%
 
 programa           : declaracao_lista
-                        { savedTree = $1;}
+                        { finalTree = $1;}
                    ;
 
 declaracao_lista   : declaracao_lista declaracao
@@ -53,11 +53,13 @@ declaracao         : var_declaracao
 
 var_declaracao     : tipo_especificador ID PEV
                         { $$ = newDeclNode(VarK);
+                          $$->lineno = $2->lineno;
                           $$->type = $1->type;
                           $$->attr.name = $2->attr.name;
                         }
                    | tipo_especificador ID COL_ESQ NUM COL_DIR PEV
                         { $$ = newDeclNode(VetorK);
+                          $$->lineno = $2->lineno;
                           $$->type = $1->type;
                           $$->attr.name = $2->attr.name;
                           $$->child[0] = $4;
@@ -74,6 +76,7 @@ tipo_especificador : INT
 
 fun_declaracao    : tipo_especificador ID PAR_ESQ params PAR_DIR composto_decl
                         { $$ = newDeclNode(FunK);
+                          $$->lineno = $2->lineno;
                           $$->type = $1->type;
                           $$->attr.name = $2->attr.name;
                           $$->child[0] = $4;
@@ -103,11 +106,13 @@ param_lista        : param_lista VIR param
 
 param              : tipo_especificador ID
                         { $$ = newDeclNode(ParamK);
+                          $$->lineno = $2->lineno;
                           $$->type = $1->type;
                           $$->attr.name = $2->attr.name;
                         }
                    | tipo_especificador ID COL_ESQ COL_DIR
                         { $$ = newDeclNode(ParamVetorK);
+                          $$->lineno = $2->lineno;
                           $$->type = $1->type;
                           $$->attr.name = $2->attr.name;
                         }
@@ -135,84 +140,202 @@ local_declaracoes  : local_declaracoes var_declaracao
                    ;
 
 statement_lista    : statement_lista statement
+                        { TreeNode * t = $1;
+                          if (t != NULL) {
+                            while (t->sibling != NULL) t = t->sibling;
+                            t->sibling = $2;
+                            $$ = $1;
+                          }
+                          else
+                              $$ = $2;
+                        }
                    | /* vazio */
+                        { $$ = NULL; }
                    ;
 
 statement          : stmt_fechado
+                        { $$ = $1; }
                    | stmt_aberto
+                        { $$ = $1; }
                    ;
 
 expressao_decl     : expressao PEV
+                        { $$ = $1; }
                    | PEV
+                        { $$ = NULL; }
                    ;
 
 stmt_fechado       : expressao_decl
+                        { $$ = $1; }
                    | composto_decl
+                        { $$ = $1; }
                    | retorno_decl
+                        { $$ = $1; }
                    | IF PAR_ESQ expressao PAR_DIR stmt_fechado ELSE stmt_fechado
+                        { $$ = newStmtNode(IfK);
+                          $$->child[0] = $3;
+                          $$->child[1] = $5;
+                          $$->child[2] = $7;
+                        }
                    | WHILE PAR_ESQ expressao PAR_DIR stmt_fechado
+                        { $$ = newStmtNode(WhileK);
+                          $$->child[0] = $3;
+                          $$->child[1] = $5;
+                        }
                    ;
 
 stmt_aberto        : IF PAR_ESQ expressao PAR_DIR statement
+                        { $$ = newStmtNode(IfK);
+                          $$->child[0] = $3;
+                          $$->child[1] = $5;
+                        }
                    | IF PAR_ESQ expressao PAR_DIR stmt_fechado ELSE stmt_aberto
+                        { $$ = newStmtNode(IfK);
+                          $$->child[0] = $3;
+                          $$->child[1] = $5;
+                          $$->child[2] = $7;
+                        }
                    | WHILE PAR_ESQ expressao PAR_DIR stmt_aberto
+                        { $$ = newStmtNode(WhileK);
+                          $$->child[0] = $3;
+                          $$->child[1] = $5;
+                        }
                    ;
 
 retorno_decl       : RETURN PEV
+                        { $$ = newStmtNode(ReturnK); }
                    | RETURN expressao PEV
+                        { $$ = newStmtNode(ReturnK); 
+                          $$->child[0] = $2;
+                        }
                    ;
 
 expressao          : var ATR expressao
+                        { $$ = newExpNode(AtribK);
+                          $$->lineno = $1->lineno;
+                          $$->child[0] = $1;
+                          $$->child[1] = $3;
+                        }
                    | simples_expressao
+                        { $$ = $1; }
                    ;
 
 var                : ID
+                        { $$ = $1; }
                    | ID COL_ESQ expressao COL_DIR
+                        { $$ = $1;
+                          $$->child[0] = $3;
+                        }
                    ;
 
 simples_expressao  : soma_expressao relacional soma_expressao
+                        { $$ = $2;
+                          $$->child[0] = $1;
+                          $$->child[1] = $3;
+                        }
                    | soma_expressao
+                        { $$ = $1; }
                    ;
 
 relacional         : MEN_IG_Q
+                        { $$ = newExpNode(OpK);
+                          $$->attr.op = MEN_IG_Q;
+                        }
                    | MEN_Q
+                        { $$ = newExpNode(OpK);
+                          $$->attr.op = MEN_Q;
+                        }
                    | MAI_Q
+                        { $$ = newExpNode(OpK);
+                          $$->attr.op = MAI_Q;
+                        }
                    | MAI_IG_Q
+                        { $$ = newExpNode(OpK);
+                          $$->attr.op = MAI_IG_Q;
+                        }
                    | IGL
+                        { $$ = newExpNode(OpK);
+                          $$->attr.op = IGL;
+                        }
                    | DIF
+                        { $$ = newExpNode(OpK);
+                          $$->attr.op = DIF;
+                        }
                    ;
 
 soma_expressao     : soma_expressao soma termo
+                        { $$ = $2;
+                          $$->child[0] = $1;
+                          $$->child[1] = $3;
+                        }
                    | termo
+                        { $$ = $1; }
                    ;
 
 soma               : SOM
+                        { $$ = newExpNode(OpK);
+                          $$->attr.op = SOM;
+                        }
                    | SUB
+                        { $$ = newExpNode(OpK);
+                          $$->attr.op = SUB;
+                        }
                    ;
 
 termo              : termo mult fator
+                        { $$ = $2;
+                          $$->child[0] = $1;
+                          $$->child[1] = $3;
+                        }
                    | fator
+                        { $$ = $1; }
                    ;
 
 mult               : MUL
+                        { $$ = newExpNode(OpK);
+                          $$->attr.op = MUL;
+                        }
                    | DIV
+                        { $$ = newExpNode(OpK);
+                          $$->attr.op = DIV;
+                        }
                    ;
 
 fator              : PAR_ESQ expressao PAR_DIR
+                        { $$ = $2; }
                    | var
+                        { $$ = $1; }
                    | ativacao
+                        { $$ = $1; }
                    | NUM
+                        { $$ = $1; }
                    ;
 
 ativacao           : ID PAR_ESQ args PAR_DIR
+                      { $$ = $1; 
+                        $$->kind.exp = AtivacaoK;
+                        $$->child[0] = $3;
+                      }
                    ;
 
 args               : arg_lista
+                        { $$ = $1; }
                    |
+                        { $$ = NULL; }
                    ;
 
 arg_lista          : arg_lista VIR expressao
+                        { TreeNode * t = $1;
+                          if (t != NULL) {
+                            while (t->sibling != NULL) t = t->sibling;
+                            t->sibling = $3;
+                            $$ = $1;
+                          }
+                          else
+                              $$ = $3;
+                        }
                    | expressao
+                        { $$ = $1; }
                    ;
 
 %%
@@ -226,7 +349,7 @@ int main(int argc, char *argv[]){
   FILE *f_in;
 
   if (argc == 2){
-    if (f_in = fopen(argv[1], "r"))  yyin = f_in;
+    if ((f_in = fopen(argv[1], "r")))  yyin = f_in;
     else { perror(argv[0]); return 1; }
   }else{
     yyin = stdin;
@@ -237,6 +360,7 @@ int main(int argc, char *argv[]){
     printTree(finalTree);
   } else {
     printf("Analise sintatica finalizou com %d erros lexicos e %d erros sintaticos.\n",erros_lexicos, erros_sintaticos);
+    return 1;
   }
 
   return 0;
