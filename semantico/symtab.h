@@ -1,0 +1,42 @@
+#ifndef _SYMTAB_H_
+#define _SYMTAB_H_
+
+#include "../parser/globals.h"
+
+typedef struct LineListRec {
+    int lineno;
+    struct LineListRec * next;
+} * LineList;
+
+typedef struct BucketListRec {
+    char * name;
+    char * scope;
+    DeclKind idkind;
+    ExpType type;
+    LineList lines;
+    struct BucketListRec * next;
+} * BucketList;
+
+void st_insert(
+    char * name,
+    char * scope,
+    DeclKind idkind,
+    ExpType type,
+    int lineno
+);
+
+void st_lookup(
+    char * name,
+    char * scope
+);
+
+void st_add_line(
+    BucketList b, 
+    int lineno
+);
+
+void printSymTab(
+    FILE * listing
+);
+
+#endif
