@@ -47,8 +47,10 @@ static void analisaDecl(TreeNode * t){
             if (st_lookup_scope(t->attr.name, "global") != NULL)
                 erroSemantico(t->attr.name, t->lineno);
             else
+            {
                 st_insert(t->attr.name, "global", FunK, t->type, t->lineno);
                 st_lookup_scope(t->attr.name, "global")->params = t->child[0];  //lista de parâmetros
+            }
 
             //entra no escopo da função: parâmetros e corpo
             escopoAtual = t->attr.name;

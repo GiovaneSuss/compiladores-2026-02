@@ -397,16 +397,16 @@ union yyalloc
 /* YYFINAL -- State number of the termination state.  */
 #define YYFINAL  12
 /* YYLAST -- Last index in YYTABLE.  */
-#define YYLAST   114
+#define YYLAST   118
 
 /* YYNTOKENS -- Number of terminals.  */
 #define YYNTOKENS  30
 /* YYNNTS -- Number of nonterminals.  */
 #define YYNNTS  30
 /* YYNRULES -- Number of rules.  */
-#define YYNRULES  68
+#define YYNRULES  69
 /* YYNRULES -- Number of states.  */
-#define YYNSTATES  110
+#define YYNSTATES  112
 
 /* YYTRANSLATE(YYLEX) -- Bison symbol number corresponding to YYLEX.  */
 #define YYUNDEFTOK  2
@@ -455,12 +455,12 @@ static const yytype_uint8 yytranslate[] =
 static const yytype_uint8 yyprhs[] =
 {
        0,     0,     3,     5,     8,    10,    12,    14,    17,    20,
-      24,    31,    33,    35,    42,    44,    46,    50,    52,    55,
-      60,    65,    68,    69,    72,    73,    75,    77,    80,    82,
-      84,    87,    89,    91,    99,   105,   111,   119,   125,   128,
-     132,   136,   138,   140,   145,   149,   151,   153,   155,   157,
-     159,   161,   163,   167,   169,   171,   173,   177,   179,   181,
-     183,   187,   189,   191,   193,   198,   200,   201,   205
+      24,    31,    35,    37,    39,    46,    48,    50,    54,    56,
+      59,    64,    69,    72,    73,    76,    77,    79,    81,    84,
+      86,    88,    91,    93,    95,   103,   109,   115,   123,   129,
+     132,   136,   140,   142,   144,   149,   153,   155,   157,   159,
+     161,   163,   165,   167,   171,   173,   175,   177,   181,   183,
+     185,   187,   191,   193,   195,   197,   202,   204,   205,   209
 };
 
 /* YYRHS -- A `-1'-separated list of the rules' RHS.  */
@@ -469,36 +469,37 @@ static const yytype_int8 yyrhs[] =
       31,     0,    -1,    32,    -1,    32,    33,    -1,    33,    -1,
       34,    -1,    36,    -1,     1,    16,    -1,     1,    23,    -1,
       35,     3,    16,    -1,    35,     3,    20,     4,    21,    16,
-      -1,    26,    -1,    28,    -1,    35,     3,    18,    37,    19,
-      40,    -1,    38,    -1,    28,    -1,    38,    17,    39,    -1,
-      39,    -1,    35,     3,    -1,    35,     3,    20,    21,    -1,
-      22,    41,    42,    23,    -1,    41,    34,    -1,    -1,    42,
-      43,    -1,    -1,    45,    -1,    46,    -1,    48,    16,    -1,
-      16,    -1,    44,    -1,     1,    16,    -1,    40,    -1,    47,
-      -1,    25,    18,    48,    19,    45,    24,    45,    -1,    29,
-      18,    48,    19,    45,    -1,    25,    18,    48,    19,    43,
-      -1,    25,    18,    48,    19,    45,    24,    46,    -1,    29,
-      18,    48,    19,    46,    -1,    27,    16,    -1,    27,    48,
-      16,    -1,    49,    15,    48,    -1,    50,    -1,     3,    -1,
-       3,    20,    48,    21,    -1,    52,    51,    52,    -1,    52,
-      -1,    10,    -1,     9,    -1,    11,    -1,    12,    -1,    13,
-      -1,    14,    -1,    52,    53,    54,    -1,    54,    -1,     5,
-      -1,     6,    -1,    54,    55,    56,    -1,    56,    -1,     7,
-      -1,     8,    -1,    18,    48,    19,    -1,    49,    -1,    57,
-      -1,     4,    -1,     3,    18,    58,    19,    -1,    59,    -1,
-      -1,    59,    17,    48,    -1,    48,    -1
+      -1,    35,     1,    16,    -1,    26,    -1,    28,    -1,    35,
+       3,    18,    37,    19,    40,    -1,    38,    -1,    28,    -1,
+      38,    17,    39,    -1,    39,    -1,    35,     3,    -1,    35,
+       3,    20,    21,    -1,    22,    41,    42,    23,    -1,    41,
+      34,    -1,    -1,    42,    43,    -1,    -1,    45,    -1,    46,
+      -1,    48,    16,    -1,    16,    -1,    44,    -1,     1,    16,
+      -1,    40,    -1,    47,    -1,    25,    18,    48,    19,    45,
+      24,    45,    -1,    29,    18,    48,    19,    45,    -1,    25,
+      18,    48,    19,    43,    -1,    25,    18,    48,    19,    45,
+      24,    46,    -1,    29,    18,    48,    19,    46,    -1,    27,
+      16,    -1,    27,    48,    16,    -1,    49,    15,    48,    -1,
+      50,    -1,     3,    -1,     3,    20,    48,    21,    -1,    52,
+      51,    52,    -1,    52,    -1,    10,    -1,     9,    -1,    11,
+      -1,    12,    -1,    13,    -1,    14,    -1,    52,    53,    54,
+      -1,    54,    -1,     5,    -1,     6,    -1,    54,    55,    56,
+      -1,    56,    -1,     7,    -1,     8,    -1,    18,    48,    19,
+      -1,    49,    -1,    57,    -1,     4,    -1,     3,    18,    58,
+      19,    -1,    59,    -1,    -1,    59,    17,    48,    -1,    48,
+      -1
 };
 
 /* YYRLINE[YYN] -- source line where rule number YYN was defined.  */
 static const yytype_uint16 yyrline[] =
 {
        0,    32,    32,    36,    46,    50,    52,    54,    56,    60,
-      66,    75,    78,    83,    93,    95,    99,   109,   113,   119,
-     127,   134,   145,   148,   159,   162,   164,   168,   170,   174,
-     176,   178,   180,   182,   188,   195,   200,   206,   213,   215,
-     221,   227,   231,   233,   239,   244,   248,   252,   256,   260,
-     264,   268,   274,   279,   283,   287,   293,   298,   302,   306,
-     312,   314,   316,   318,   322,   329,   332,   335,   345
+      66,    73,    77,    80,    85,    95,    97,   101,   111,   115,
+     121,   129,   136,   147,   150,   161,   164,   166,   170,   172,
+     176,   178,   180,   182,   184,   190,   197,   202,   208,   215,
+     217,   223,   229,   233,   235,   241,   246,   250,   254,   258,
+     262,   266,   270,   276,   281,   285,   289,   295,   300,   304,
+     308,   314,   316,   318,   320,   324,   331,   334,   337,   347
 };
 #endif
 
@@ -535,24 +536,24 @@ static const yytype_uint16 yytoknum[] =
 static const yytype_uint8 yyr1[] =
 {
        0,    30,    31,    32,    32,    33,    33,    33,    33,    34,
-      34,    35,    35,    36,    37,    37,    38,    38,    39,    39,
-      40,    41,    41,    42,    42,    43,    43,    44,    44,    45,
-      45,    45,    45,    45,    45,    46,    46,    46,    47,    47,
-      48,    48,    49,    49,    50,    50,    51,    51,    51,    51,
-      51,    51,    52,    52,    53,    53,    54,    54,    55,    55,
-      56,    56,    56,    56,    57,    58,    58,    59,    59
+      34,    34,    35,    35,    36,    37,    37,    38,    38,    39,
+      39,    40,    41,    41,    42,    42,    43,    43,    44,    44,
+      45,    45,    45,    45,    45,    45,    46,    46,    46,    47,
+      47,    48,    48,    49,    49,    50,    50,    51,    51,    51,
+      51,    51,    51,    52,    52,    53,    53,    54,    54,    55,
+      55,    56,    56,    56,    56,    57,    58,    58,    59,    59
 };
 
 /* YYR2[YYN] -- Number of symbols composing right hand side of rule YYN.  */
 static const yytype_uint8 yyr2[] =
 {
        0,     2,     1,     2,     1,     1,     1,     2,     2,     3,
-       6,     1,     1,     6,     1,     1,     3,     1,     2,     4,
-       4,     2,     0,     2,     0,     1,     1,     2,     1,     1,
-       2,     1,     1,     7,     5,     5,     7,     5,     2,     3,
-       3,     1,     1,     4,     3,     1,     1,     1,     1,     1,
-       1,     1,     3,     1,     1,     1,     3,     1,     1,     1,
-       3,     1,     1,     1,     4,     1,     0,     3,     1
+       6,     3,     1,     1,     6,     1,     1,     3,     1,     2,
+       4,     4,     2,     0,     2,     0,     1,     1,     2,     1,
+       1,     2,     1,     1,     7,     5,     5,     7,     5,     2,
+       3,     3,     1,     1,     4,     3,     1,     1,     1,     1,
+       1,     1,     1,     3,     1,     1,     1,     3,     1,     1,
+       1,     3,     1,     1,     1,     4,     1,     0,     3,     1
 };
 
 /* YYDEFACT[STATE-NAME] -- Default rule to reduce with in state
@@ -560,88 +561,90 @@ static const yytype_uint8 yyr2[] =
    means the default is an error.  */
 static const yytype_uint8 yydefact[] =
 {
-       0,     0,    11,    12,     0,     0,     4,     5,     0,     6,
-       7,     8,     1,     3,     0,     9,     0,     0,    12,     0,
-       0,    14,    17,     0,    18,     0,     0,     0,     0,    22,
-      13,    16,    10,    19,    24,    21,     0,     0,     0,     0,
-      42,    63,    28,     0,    20,     0,     0,     0,    31,    23,
-      29,    25,    26,    32,     0,    61,    41,    45,    53,    57,
-      62,    30,    66,     0,     0,     0,    38,     0,     0,    27,
-       0,    54,    55,    47,    46,    48,    49,    50,    51,     0,
-       0,    58,    59,     0,    68,     0,    65,     0,    60,     0,
-      39,     0,    40,    61,    44,    52,    56,    64,     0,    43,
-       0,     0,    67,    35,    25,    34,    37,     0,    33,    36
+       0,     0,    12,    13,     0,     0,     4,     5,     0,     6,
+       7,     8,     1,     3,     0,     0,    11,     9,     0,     0,
+      13,     0,     0,    15,    18,     0,    19,     0,     0,     0,
+       0,    23,    14,    17,    10,    20,    25,    22,     0,     0,
+       0,     0,    43,    64,    29,     0,    21,     0,     0,     0,
+      32,    24,    30,    26,    27,    33,     0,    62,    42,    46,
+      54,    58,    63,    31,    67,     0,     0,     0,    39,     0,
+       0,    28,     0,    55,    56,    48,    47,    49,    50,    51,
+      52,     0,     0,    59,    60,     0,    69,     0,    66,     0,
+      61,     0,    40,     0,    41,    62,    45,    53,    57,    65,
+       0,    44,     0,     0,    68,    36,    26,    35,    38,     0,
+      34,    37
 };
 
 /* YYDEFGOTO[NTERM-NUM].  */
 static const yytype_int8 yydefgoto[] =
 {
-      -1,     4,     5,     6,     7,     8,     9,    20,    21,    22,
-      48,    34,    37,    49,    50,    51,    52,    53,    54,    55,
-      56,    79,    57,    80,    58,    83,    59,    60,    85,    86
+      -1,     4,     5,     6,     7,     8,     9,    22,    23,    24,
+      50,    36,    39,    51,    52,    53,    54,    55,    56,    57,
+      58,    81,    59,    82,    60,    85,    61,    62,    87,    88
 };
 
 /* YYPACT[STATE-NUM] -- Index in YYTABLE of the portion describing
    STATE-NUM.  */
-#define YYPACT_NINF -76
+#define YYPACT_NINF -78
 static const yytype_int8 yypact[] =
 {
-      14,    -6,   -76,   -76,    13,     6,   -76,   -76,    15,   -76,
-     -76,   -76,   -76,   -76,    43,   -76,    -5,    40,    30,    53,
-      46,    66,   -76,    63,    65,    67,    51,    70,    69,   -76,
-     -76,   -76,   -76,   -76,    51,   -76,    84,     8,    34,    72,
-      60,   -76,   -76,    25,   -76,    73,    -2,    75,   -76,   -76,
-     -76,   -76,   -76,   -76,    76,    79,   -76,    62,    74,   -76,
-     -76,   -76,    25,    25,    77,    25,   -76,    81,    25,   -76,
-      25,   -76,   -76,   -76,   -76,   -76,   -76,   -76,   -76,    25,
-      25,   -76,   -76,    25,   -76,    80,    78,    82,   -76,    83,
-     -76,    85,   -76,   -76,    64,    74,   -76,   -76,    25,   -76,
-      35,    35,   -76,   -76,    86,   -76,   -76,    35,   -76,   -76
+      14,    -6,   -78,   -78,    13,     6,   -78,   -78,    20,   -78,
+     -78,   -78,   -78,   -78,     2,    43,   -78,   -78,    51,    40,
+      37,    46,    50,    48,   -78,    49,    69,    68,    52,    75,
+      71,   -78,   -78,   -78,   -78,   -78,    52,   -78,    80,     8,
+      34,    77,    64,   -78,   -78,    25,   -78,    76,    -2,    79,
+     -78,   -78,   -78,   -78,   -78,   -78,    83,    81,   -78,    62,
+      78,   -78,   -78,   -78,    25,    25,    84,    25,   -78,    85,
+      25,   -78,    25,   -78,   -78,   -78,   -78,   -78,   -78,   -78,
+     -78,    25,    25,   -78,   -78,    25,   -78,    86,    87,    74,
+     -78,    88,   -78,    89,   -78,   -78,    82,    78,   -78,   -78,
+      25,   -78,    35,    35,   -78,   -78,    90,   -78,   -78,    35,
+     -78,   -78
 };
 
 /* YYPGOTO[NTERM-NUM].  */
 static const yytype_int8 yypgoto[] =
 {
-     -76,   -76,   -76,    93,    71,    32,   -76,   -76,   -76,    87,
-      89,   -76,   -76,     0,   -76,   -55,   -60,   -76,   -43,   -75,
-     -76,   -76,    22,   -76,    26,   -76,    24,   -76,   -76,   -76
+     -78,   -78,   -78,    93,    66,    30,   -78,   -78,   -78,    72,
+      91,   -78,   -78,     4,   -78,   -57,   -62,   -78,   -45,   -77,
+     -78,   -78,    28,   -78,    29,   -78,    27,   -78,   -78,   -78
 };
 
 /* YYTABLE[YYPACT[STATE-NUM]].  What to do in state STATE-NUM.  If
    positive, shift that token.  If negative, reduce the rule which
    number is the opposite.  If zero, do what YYDEFACT says.
    If YYTABLE_NINF, syntax error.  */
-#define YYTABLE_NINF -16
+#define YYTABLE_NINF -17
 static const yytype_int8 yytable[] =
 {
-      64,    40,    41,    67,    93,    93,    -2,     1,    93,    39,
-      10,    40,    41,    12,    66,     1,    43,    11,    14,    84,
-      87,     2,    89,    18,    42,    91,    43,    92,    40,    41,
-      29,    44,     2,    45,     3,    46,    39,    47,    40,    41,
-       2,   106,     3,    43,    23,   104,   105,   109,    19,   -15,
-      15,    42,   108,    43,    17,   102,    24,    29,    19,    15,
-      45,    16,    46,    17,    47,    25,    36,    71,    72,    71,
-      72,    73,    74,    75,    76,    77,    78,     2,    62,     3,
-      63,    81,    82,    26,    27,    28,    32,    38,    61,    29,
-      33,    65,    69,    68,    70,    98,    88,    90,    13,    97,
-     103,    94,   100,    99,   101,    35,    95,    96,     0,     0,
-     107,     0,     0,    31,    30
+      66,    42,    43,    69,    95,    95,    -2,     1,    95,    41,
+      10,    42,    43,    12,    68,     1,    45,    11,    16,    86,
+      89,    14,    91,    15,    44,    93,    45,    94,    42,    43,
+      31,    46,     2,    47,     3,    48,    41,    49,    42,    43,
+       2,   108,     3,    45,    25,   106,   107,   111,    21,    26,
+      17,    44,   110,    45,    19,   104,   -16,    31,    21,    17,
+      47,    18,    48,    19,    49,    28,    38,    73,    74,    27,
+      29,    75,    76,    77,    78,    79,    80,     2,     2,    20,
+       3,    14,    64,    40,    65,    83,    84,    73,    74,    30,
+      31,    34,    35,    63,    67,   101,    72,    70,    13,    71,
+      33,    92,    37,    90,   100,    99,   105,   102,   103,    96,
+       0,    97,    98,     0,   109,     0,     0,     0,    32
 };
 
 static const yytype_int8 yycheck[] =
 {
-      43,     3,     4,    46,    79,    80,     0,     1,    83,     1,
-      16,     3,     4,     0,    16,     1,    18,    23,     3,    62,
-      63,    26,    65,    28,    16,    68,    18,    70,     3,     4,
+      45,     3,     4,    48,    81,    82,     0,     1,    85,     1,
+      16,     3,     4,     0,    16,     1,    18,    23,    16,    64,
+      65,     1,    67,     3,    16,    70,    18,    72,     3,     4,
       22,    23,    26,    25,    28,    27,     1,    29,     3,     4,
-      26,   101,    28,    18,     4,   100,   101,   107,    16,    19,
-      16,    16,   107,    18,    20,    98,     3,    22,    26,    16,
-      25,    18,    27,    20,    29,    19,    34,     5,     6,     5,
-       6,     9,    10,    11,    12,    13,    14,    26,    18,    28,
-      20,     7,     8,    17,    21,    20,    16,     3,    16,    22,
-      21,    18,    16,    18,    15,    17,    19,    16,     5,    19,
-     100,    79,    19,    21,    19,    34,    80,    83,    -1,    -1,
-      24,    -1,    -1,    26,    25
+      26,   103,    28,    18,     4,   102,   103,   109,    18,     3,
+      16,    16,   109,    18,    20,   100,    19,    22,    28,    16,
+      25,    18,    27,    20,    29,    17,    36,     5,     6,    19,
+      21,     9,    10,    11,    12,    13,    14,    26,    26,    28,
+      28,     1,    18,     3,    20,     7,     8,     5,     6,    20,
+      22,    16,    21,    16,    18,    21,    15,    18,     5,    16,
+      28,    16,    36,    19,    17,    19,   102,    19,    19,    81,
+      -1,    82,    85,    -1,    24,    -1,    -1,    -1,    27
 };
 
 /* YYSTOS[STATE-NUM] -- The (internal number of the) accessing
@@ -649,16 +652,17 @@ static const yytype_int8 yycheck[] =
 static const yytype_uint8 yystos[] =
 {
        0,     1,    26,    28,    31,    32,    33,    34,    35,    36,
-      16,    23,     0,    33,     3,    16,    18,    20,    28,    35,
-      37,    38,    39,     4,     3,    19,    17,    21,    20,    22,
-      40,    39,    16,    21,    41,    34,    35,    42,     3,     1,
-       3,     4,    16,    18,    23,    25,    27,    29,    40,    43,
-      44,    45,    46,    47,    48,    49,    50,    52,    54,    56,
-      57,    16,    18,    20,    48,    18,    16,    48,    18,    16,
-      15,     5,     6,     9,    10,    11,    12,    13,    14,    51,
-      53,     7,     8,    55,    48,    58,    59,    48,    19,    48,
-      16,    48,    48,    49,    52,    54,    56,    19,    17,    21,
-      19,    19,    48,    43,    45,    45,    46,    24,    45,    46
+      16,    23,     0,    33,     1,     3,    16,    16,    18,    20,
+      28,    35,    37,    38,    39,     4,     3,    19,    17,    21,
+      20,    22,    40,    39,    16,    21,    41,    34,    35,    42,
+       3,     1,     3,     4,    16,    18,    23,    25,    27,    29,
+      40,    43,    44,    45,    46,    47,    48,    49,    50,    52,
+      54,    56,    57,    16,    18,    20,    48,    18,    16,    48,
+      18,    16,    15,     5,     6,     9,    10,    11,    12,    13,
+      14,    51,    53,     7,     8,    55,    48,    58,    59,    48,
+      19,    48,    16,    48,    48,    49,    52,    54,    56,    19,
+      17,    21,    19,    19,    48,    43,    45,    45,    46,    24,
+      45,    46
 };
 
 #define yyerrok		(yyerrstatus = 0)
@@ -1535,19 +1539,24 @@ yyreduce:
     break;
 
   case 11:
-#line 76 "parser.y"
+#line 74 "parser.y"
+    { yyerrok; (yyval) = NULL; ;}
+    break;
+
+  case 12:
+#line 78 "parser.y"
     { (yyval) = newDeclNode(VarK);
                           (yyval)->type = Integer; ;}
     break;
 
-  case 12:
-#line 79 "parser.y"
+  case 13:
+#line 81 "parser.y"
     { (yyval) = newDeclNode(VarK);
                           (yyval)->type = Void;;}
     break;
 
-  case 13:
-#line 84 "parser.y"
+  case 14:
+#line 86 "parser.y"
     { (yyval) = newDeclNode(FunK);
                           (yyval)->lineno = (yyvsp[(2) - (6)])->lineno;
                           (yyval)->type = (yyvsp[(1) - (6)])->type;
@@ -1557,18 +1566,18 @@ yyreduce:
                         ;}
     break;
 
-  case 14:
-#line 94 "parser.y"
+  case 15:
+#line 96 "parser.y"
     { (yyval) = (yyvsp[(1) - (1)]); ;}
     break;
 
-  case 15:
-#line 96 "parser.y"
+  case 16:
+#line 98 "parser.y"
     { (yyval) = NULL; ;}
     break;
 
-  case 16:
-#line 100 "parser.y"
+  case 17:
+#line 102 "parser.y"
     { TreeNode * t = (yyvsp[(1) - (3)]);
                           if (t != NULL) {
                               while (t->sibling != NULL) t = t->sibling;
@@ -1580,13 +1589,13 @@ yyreduce:
                         ;}
     break;
 
-  case 17:
-#line 110 "parser.y"
+  case 18:
+#line 112 "parser.y"
     { (yyval) = (yyvsp[(1) - (1)]);;}
     break;
 
-  case 18:
-#line 114 "parser.y"
+  case 19:
+#line 116 "parser.y"
     { (yyval) = newDeclNode(ParamK);
                           (yyval)->lineno = (yyvsp[(2) - (2)])->lineno;
                           (yyval)->type = (yyvsp[(1) - (2)])->type;
@@ -1594,8 +1603,8 @@ yyreduce:
                         ;}
     break;
 
-  case 19:
-#line 120 "parser.y"
+  case 20:
+#line 122 "parser.y"
     { (yyval) = newDeclNode(ParamVetorK);
                           (yyval)->lineno = (yyvsp[(2) - (4)])->lineno;
                           (yyval)->type = (yyvsp[(1) - (4)])->type;
@@ -1603,16 +1612,16 @@ yyreduce:
                         ;}
     break;
 
-  case 20:
-#line 128 "parser.y"
+  case 21:
+#line 130 "parser.y"
     { (yyval) = newStmtNode(CompostoK);
                           (yyval)->child[0] = (yyvsp[(2) - (4)]);
                           (yyval)->child[1] = (yyvsp[(3) - (4)]);
                         ;}
     break;
 
-  case 21:
-#line 135 "parser.y"
+  case 22:
+#line 137 "parser.y"
     { TreeNode * t = (yyvsp[(1) - (2)]);
                           if (t != NULL) {
                             while (t->sibling != NULL) t = t->sibling;
@@ -1622,15 +1631,15 @@ yyreduce:
                           else
                               (yyval) = (yyvsp[(2) - (2)]);
                         ;}
-    break;
-
-  case 22:
-#line 145 "parser.y"
-    { (yyval) = NULL; ;}
     break;
 
   case 23:
-#line 149 "parser.y"
+#line 147 "parser.y"
+    { (yyval) = NULL; ;}
+    break;
+
+  case 24:
+#line 151 "parser.y"
     { TreeNode * t = (yyvsp[(1) - (2)]);
                           if (t != NULL) {
                             while (t->sibling != NULL) t = t->sibling;
@@ -1642,14 +1651,9 @@ yyreduce:
                         ;}
     break;
 
-  case 24:
-#line 159 "parser.y"
-    { (yyval) = NULL; ;}
-    break;
-
   case 25:
-#line 163 "parser.y"
-    { (yyval) = (yyvsp[(1) - (1)]); ;}
+#line 161 "parser.y"
+    { (yyval) = NULL; ;}
     break;
 
   case 26:
@@ -1658,28 +1662,28 @@ yyreduce:
     break;
 
   case 27:
-#line 169 "parser.y"
-    { (yyval) = (yyvsp[(1) - (2)]); ;}
+#line 167 "parser.y"
+    { (yyval) = (yyvsp[(1) - (1)]); ;}
     break;
 
   case 28:
 #line 171 "parser.y"
-    { (yyval) = NULL; ;}
+    { (yyval) = (yyvsp[(1) - (2)]); ;}
     break;
 
   case 29:
-#line 175 "parser.y"
-    { (yyval) = (yyvsp[(1) - (1)]); ;}
+#line 173 "parser.y"
+    { (yyval) = NULL; ;}
     break;
 
   case 30:
 #line 177 "parser.y"
-    { yyerrok; (yyval) = NULL; ;}
+    { (yyval) = (yyvsp[(1) - (1)]); ;}
     break;
 
   case 31:
 #line 179 "parser.y"
-    { (yyval) = (yyvsp[(1) - (1)]); ;}
+    { yyerrok; (yyval) = NULL; ;}
     break;
 
   case 32:
@@ -1689,6 +1693,11 @@ yyreduce:
 
   case 33:
 #line 183 "parser.y"
+    { (yyval) = (yyvsp[(1) - (1)]); ;}
+    break;
+
+  case 34:
+#line 185 "parser.y"
     { (yyval) = newStmtNode(IfK);
                           (yyval)->child[0] = (yyvsp[(3) - (7)]);
                           (yyval)->child[1] = (yyvsp[(5) - (7)]);
@@ -1696,24 +1705,24 @@ yyreduce:
                         ;}
     break;
 
-  case 34:
-#line 189 "parser.y"
-    { (yyval) = newStmtNode(WhileK);
-                          (yyval)->child[0] = (yyvsp[(3) - (5)]);
-                          (yyval)->child[1] = (yyvsp[(5) - (5)]);
-                        ;}
-    break;
-
   case 35:
-#line 196 "parser.y"
-    { (yyval) = newStmtNode(IfK);
+#line 191 "parser.y"
+    { (yyval) = newStmtNode(WhileK);
                           (yyval)->child[0] = (yyvsp[(3) - (5)]);
                           (yyval)->child[1] = (yyvsp[(5) - (5)]);
                         ;}
     break;
 
   case 36:
-#line 201 "parser.y"
+#line 198 "parser.y"
+    { (yyval) = newStmtNode(IfK);
+                          (yyval)->child[0] = (yyvsp[(3) - (5)]);
+                          (yyval)->child[1] = (yyvsp[(5) - (5)]);
+                        ;}
+    break;
+
+  case 37:
+#line 203 "parser.y"
     { (yyval) = newStmtNode(IfK);
                           (yyval)->child[0] = (yyvsp[(3) - (7)]);
                           (yyval)->child[1] = (yyvsp[(5) - (7)]);
@@ -1721,28 +1730,28 @@ yyreduce:
                         ;}
     break;
 
-  case 37:
-#line 207 "parser.y"
+  case 38:
+#line 209 "parser.y"
     { (yyval) = newStmtNode(WhileK);
                           (yyval)->child[0] = (yyvsp[(3) - (5)]);
                           (yyval)->child[1] = (yyvsp[(5) - (5)]);
                         ;}
     break;
 
-  case 38:
-#line 214 "parser.y"
+  case 39:
+#line 216 "parser.y"
     { (yyval) = newStmtNode(ReturnK); ;}
     break;
 
-  case 39:
-#line 216 "parser.y"
+  case 40:
+#line 218 "parser.y"
     { (yyval) = newStmtNode(ReturnK); 
                           (yyval)->child[0] = (yyvsp[(2) - (3)]);
                         ;}
     break;
 
-  case 40:
-#line 222 "parser.y"
+  case 41:
+#line 224 "parser.y"
     { (yyval) = newExpNode(AtribK);
                           (yyval)->lineno = (yyvsp[(1) - (3)])->lineno;
                           (yyval)->child[0] = (yyvsp[(1) - (3)]);
@@ -1750,140 +1759,135 @@ yyreduce:
                         ;}
     break;
 
-  case 41:
-#line 228 "parser.y"
-    { (yyval) = (yyvsp[(1) - (1)]); ;}
-    break;
-
   case 42:
-#line 232 "parser.y"
+#line 230 "parser.y"
     { (yyval) = (yyvsp[(1) - (1)]); ;}
     break;
 
   case 43:
 #line 234 "parser.y"
+    { (yyval) = (yyvsp[(1) - (1)]); ;}
+    break;
+
+  case 44:
+#line 236 "parser.y"
     { (yyval) = (yyvsp[(1) - (4)]);
                           (yyval)->child[0] = (yyvsp[(3) - (4)]);
                         ;}
     break;
 
-  case 44:
-#line 240 "parser.y"
+  case 45:
+#line 242 "parser.y"
     { (yyval) = (yyvsp[(2) - (3)]);
                           (yyval)->child[0] = (yyvsp[(1) - (3)]);
                           (yyval)->child[1] = (yyvsp[(3) - (3)]);
                         ;}
     break;
 
-  case 45:
-#line 245 "parser.y"
+  case 46:
+#line 247 "parser.y"
     { (yyval) = (yyvsp[(1) - (1)]); ;}
     break;
 
-  case 46:
-#line 249 "parser.y"
+  case 47:
+#line 251 "parser.y"
     { (yyval) = newExpNode(OpK);
                           (yyval)->attr.op = MEN_IG_Q;
                         ;}
     break;
 
-  case 47:
-#line 253 "parser.y"
+  case 48:
+#line 255 "parser.y"
     { (yyval) = newExpNode(OpK);
                           (yyval)->attr.op = MEN_Q;
                         ;}
     break;
 
-  case 48:
-#line 257 "parser.y"
+  case 49:
+#line 259 "parser.y"
     { (yyval) = newExpNode(OpK);
                           (yyval)->attr.op = MAI_Q;
                         ;}
     break;
 
-  case 49:
-#line 261 "parser.y"
+  case 50:
+#line 263 "parser.y"
     { (yyval) = newExpNode(OpK);
                           (yyval)->attr.op = MAI_IG_Q;
                         ;}
     break;
 
-  case 50:
-#line 265 "parser.y"
+  case 51:
+#line 267 "parser.y"
     { (yyval) = newExpNode(OpK);
                           (yyval)->attr.op = IGL;
                         ;}
     break;
 
-  case 51:
-#line 269 "parser.y"
+  case 52:
+#line 271 "parser.y"
     { (yyval) = newExpNode(OpK);
                           (yyval)->attr.op = DIF;
                         ;}
     break;
 
-  case 52:
-#line 275 "parser.y"
+  case 53:
+#line 277 "parser.y"
     { (yyval) = (yyvsp[(2) - (3)]);
                           (yyval)->child[0] = (yyvsp[(1) - (3)]);
                           (yyval)->child[1] = (yyvsp[(3) - (3)]);
                         ;}
     break;
 
-  case 53:
-#line 280 "parser.y"
+  case 54:
+#line 282 "parser.y"
     { (yyval) = (yyvsp[(1) - (1)]); ;}
     break;
 
-  case 54:
-#line 284 "parser.y"
+  case 55:
+#line 286 "parser.y"
     { (yyval) = newExpNode(OpK);
                           (yyval)->attr.op = SOM;
                         ;}
     break;
 
-  case 55:
-#line 288 "parser.y"
+  case 56:
+#line 290 "parser.y"
     { (yyval) = newExpNode(OpK);
                           (yyval)->attr.op = SUB;
                         ;}
     break;
 
-  case 56:
-#line 294 "parser.y"
+  case 57:
+#line 296 "parser.y"
     { (yyval) = (yyvsp[(2) - (3)]);
                           (yyval)->child[0] = (yyvsp[(1) - (3)]);
                           (yyval)->child[1] = (yyvsp[(3) - (3)]);
                         ;}
     break;
 
-  case 57:
-#line 299 "parser.y"
+  case 58:
+#line 301 "parser.y"
     { (yyval) = (yyvsp[(1) - (1)]); ;}
     break;
 
-  case 58:
-#line 303 "parser.y"
+  case 59:
+#line 305 "parser.y"
     { (yyval) = newExpNode(OpK);
                           (yyval)->attr.op = MUL;
                         ;}
     break;
 
-  case 59:
-#line 307 "parser.y"
+  case 60:
+#line 309 "parser.y"
     { (yyval) = newExpNode(OpK);
                           (yyval)->attr.op = DIV;
                         ;}
     break;
 
-  case 60:
-#line 313 "parser.y"
-    { (yyval) = (yyvsp[(2) - (3)]); ;}
-    break;
-
   case 61:
 #line 315 "parser.y"
-    { (yyval) = (yyvsp[(1) - (1)]); ;}
+    { (yyval) = (yyvsp[(2) - (3)]); ;}
     break;
 
   case 62:
@@ -1897,25 +1901,30 @@ yyreduce:
     break;
 
   case 64:
-#line 323 "parser.y"
+#line 321 "parser.y"
+    { (yyval) = (yyvsp[(1) - (1)]); ;}
+    break;
+
+  case 65:
+#line 325 "parser.y"
     { (yyval) = (yyvsp[(1) - (4)]); 
                         (yyval)->kind.exp = AtivacaoK;
                         (yyval)->child[0] = (yyvsp[(3) - (4)]);
                       ;}
     break;
 
-  case 65:
-#line 330 "parser.y"
+  case 66:
+#line 332 "parser.y"
     { (yyval) = (yyvsp[(1) - (1)]); ;}
     break;
 
-  case 66:
-#line 332 "parser.y"
+  case 67:
+#line 334 "parser.y"
     { (yyval) = NULL; ;}
     break;
 
-  case 67:
-#line 336 "parser.y"
+  case 68:
+#line 338 "parser.y"
     { TreeNode * t = (yyvsp[(1) - (3)]);
                           if (t != NULL) {
                             while (t->sibling != NULL) t = t->sibling;
@@ -1927,14 +1936,14 @@ yyreduce:
                         ;}
     break;
 
-  case 68:
-#line 346 "parser.y"
+  case 69:
+#line 348 "parser.y"
     { (yyval) = (yyvsp[(1) - (1)]); ;}
     break;
 
 
 /* Line 1267 of yacc.c.  */
-#line 1938 "parser.tab.c"
+#line 1947 "parser.tab.c"
       default: break;
     }
   YY_SYMBOL_PRINT ("-> $$ =", yyr1[yyn], &yyval, &yyloc);
@@ -2148,7 +2157,7 @@ yyreturn:
 }
 
 
-#line 349 "parser.y"
+#line 351 "parser.y"
 
 
 void yyerror(const char *s){
