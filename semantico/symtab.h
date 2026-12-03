@@ -25,7 +25,12 @@ void st_insert(
     int lineno
 );
 
-void st_lookup(
+BucketList st_lookup_scope(
+    char * name,
+    char * scope
+);
+
+BucketList st_lookup(
     char * name,
     char * scope
 );
