@@ -128,12 +128,14 @@
 
 
 /* Copy the first part of user declarations.  */
-#line 1 "parser/parser.y"
+#line 1 "parser.y"
 
 #include <stdio.h>
 #include <stdlib.h>
 
 #include "util.h"
+#include "../semantico/symtab.h"
+#include "../semantico/analyze.h"
 
 int yylex(void);
 void yyerror(const char *s);
@@ -180,7 +182,7 @@ typedef int YYSTYPE;
 
 
 /* Line 216 of yacc.c.  */
-#line 184 "parser/parser.tab.c"
+#line 186 "parser.tab.c"
 
 #ifdef short
 # undef short
@@ -489,13 +491,13 @@ static const yytype_int8 yyrhs[] =
 /* YYRLINE[YYN] -- source line where rule number YYN was defined.  */
 static const yytype_uint16 yyrline[] =
 {
-       0,    30,    30,    34,    44,    48,    50,    54,    60,    69,
-      72,    77,    87,    89,    93,   103,   107,   113,   121,   128,
-     139,   142,   153,   156,   158,   162,   164,   168,   170,   172,
-     174,   180,   187,   192,   198,   205,   207,   213,   219,   223,
-     225,   231,   236,   240,   244,   248,   252,   256,   260,   266,
-     271,   275,   279,   285,   290,   294,   298,   304,   306,   308,
-     310,   314,   321,   324,   327,   337
+       0,    32,    32,    36,    46,    50,    52,    56,    62,    71,
+      74,    79,    89,    91,    95,   105,   109,   115,   123,   130,
+     141,   144,   155,   158,   160,   164,   166,   170,   172,   174,
+     176,   182,   189,   194,   200,   207,   209,   215,   221,   225,
+     227,   233,   238,   242,   246,   250,   254,   258,   262,   268,
+     273,   277,   281,   287,   292,   296,   300,   306,   308,   310,
+     312,   316,   323,   326,   329,   339
 };
 #endif
 
@@ -1468,12 +1470,12 @@ yyreduce:
   switch (yyn)
     {
         case 2:
-#line 31 "parser/parser.y"
+#line 33 "parser.y"
     { finalTree = (yyvsp[(1) - (1)]);;}
     break;
 
   case 3:
-#line 35 "parser/parser.y"
+#line 37 "parser.y"
     { TreeNode * t = (yyvsp[(1) - (2)]);
                           if (t != NULL) {
                               while (t->sibling != NULL) t = t->sibling;
@@ -1486,22 +1488,22 @@ yyreduce:
     break;
 
   case 4:
-#line 45 "parser/parser.y"
+#line 47 "parser.y"
     { (yyval) = (yyvsp[(1) - (1)]); ;}
     break;
 
   case 5:
-#line 49 "parser/parser.y"
+#line 51 "parser.y"
     { (yyval) = (yyvsp[(1) - (1)]); ;}
     break;
 
   case 6:
-#line 51 "parser/parser.y"
+#line 53 "parser.y"
     { (yyval) = (yyvsp[(1) - (1)]); ;}
     break;
 
   case 7:
-#line 55 "parser/parser.y"
+#line 57 "parser.y"
     { (yyval) = newDeclNode(VarK);
                           (yyval)->lineno = (yyvsp[(2) - (3)])->lineno;
                           (yyval)->type = (yyvsp[(1) - (3)])->type;
@@ -1510,7 +1512,7 @@ yyreduce:
     break;
 
   case 8:
-#line 61 "parser/parser.y"
+#line 63 "parser.y"
     { (yyval) = newDeclNode(VetorK);
                           (yyval)->lineno = (yyvsp[(2) - (6)])->lineno;
                           (yyval)->type = (yyvsp[(1) - (6)])->type;
@@ -1520,19 +1522,19 @@ yyreduce:
     break;
 
   case 9:
-#line 70 "parser/parser.y"
+#line 72 "parser.y"
     { (yyval) = newDeclNode(VarK);
                           (yyval)->type = Integer; ;}
     break;
 
   case 10:
-#line 73 "parser/parser.y"
+#line 75 "parser.y"
     { (yyval) = newDeclNode(VarK);
                           (yyval)->type = Void;;}
     break;
 
   case 11:
-#line 78 "parser/parser.y"
+#line 80 "parser.y"
     { (yyval) = newDeclNode(FunK);
                           (yyval)->lineno = (yyvsp[(2) - (6)])->lineno;
                           (yyval)->type = (yyvsp[(1) - (6)])->type;
@@ -1543,17 +1545,17 @@ yyreduce:
     break;
 
   case 12:
-#line 88 "parser/parser.y"
+#line 90 "parser.y"
     { (yyval) = (yyvsp[(1) - (1)]); ;}
     break;
 
   case 13:
-#line 90 "parser/parser.y"
+#line 92 "parser.y"
     { (yyval) = NULL; ;}
     break;
 
   case 14:
-#line 94 "parser/parser.y"
+#line 96 "parser.y"
     { TreeNode * t = (yyvsp[(1) - (3)]);
                           if (t != NULL) {
                               while (t->sibling != NULL) t = t->sibling;
@@ -1566,12 +1568,12 @@ yyreduce:
     break;
 
   case 15:
-#line 104 "parser/parser.y"
+#line 106 "parser.y"
     { (yyval) = (yyvsp[(1) - (1)]);;}
     break;
 
   case 16:
-#line 108 "parser/parser.y"
+#line 110 "parser.y"
     { (yyval) = newDeclNode(ParamK);
                           (yyval)->lineno = (yyvsp[(2) - (2)])->lineno;
                           (yyval)->type = (yyvsp[(1) - (2)])->type;
@@ -1580,7 +1582,7 @@ yyreduce:
     break;
 
   case 17:
-#line 114 "parser/parser.y"
+#line 116 "parser.y"
     { (yyval) = newDeclNode(ParamVetorK);
                           (yyval)->lineno = (yyvsp[(2) - (4)])->lineno;
                           (yyval)->type = (yyvsp[(1) - (4)])->type;
@@ -1589,7 +1591,7 @@ yyreduce:
     break;
 
   case 18:
-#line 122 "parser/parser.y"
+#line 124 "parser.y"
     { (yyval) = newStmtNode(CompostoK);
                           (yyval)->child[0] = (yyvsp[(2) - (4)]);
                           (yyval)->child[1] = (yyvsp[(3) - (4)]);
@@ -1597,7 +1599,7 @@ yyreduce:
     break;
 
   case 19:
-#line 129 "parser/parser.y"
+#line 131 "parser.y"
     { TreeNode * t = (yyvsp[(1) - (2)]);
                           if (t != NULL) {
                             while (t->sibling != NULL) t = t->sibling;
@@ -1610,12 +1612,12 @@ yyreduce:
     break;
 
   case 20:
-#line 139 "parser/parser.y"
+#line 141 "parser.y"
     { (yyval) = NULL; ;}
     break;
 
   case 21:
-#line 143 "parser/parser.y"
+#line 145 "parser.y"
     { TreeNode * t = (yyvsp[(1) - (2)]);
                           if (t != NULL) {
                             while (t->sibling != NULL) t = t->sibling;
@@ -1628,47 +1630,47 @@ yyreduce:
     break;
 
   case 22:
-#line 153 "parser/parser.y"
+#line 155 "parser.y"
     { (yyval) = NULL; ;}
     break;
 
   case 23:
-#line 157 "parser/parser.y"
+#line 159 "parser.y"
     { (yyval) = (yyvsp[(1) - (1)]); ;}
     break;
 
   case 24:
-#line 159 "parser/parser.y"
+#line 161 "parser.y"
     { (yyval) = (yyvsp[(1) - (1)]); ;}
     break;
 
   case 25:
-#line 163 "parser/parser.y"
+#line 165 "parser.y"
     { (yyval) = (yyvsp[(1) - (2)]); ;}
     break;
 
   case 26:
-#line 165 "parser/parser.y"
+#line 167 "parser.y"
     { (yyval) = NULL; ;}
     break;
 
   case 27:
-#line 169 "parser/parser.y"
+#line 171 "parser.y"
     { (yyval) = (yyvsp[(1) - (1)]); ;}
     break;
 
   case 28:
-#line 171 "parser/parser.y"
+#line 173 "parser.y"
     { (yyval) = (yyvsp[(1) - (1)]); ;}
     break;
 
   case 29:
-#line 173 "parser/parser.y"
+#line 175 "parser.y"
     { (yyval) = (yyvsp[(1) - (1)]); ;}
     break;
 
   case 30:
-#line 175 "parser/parser.y"
+#line 177 "parser.y"
     { (yyval) = newStmtNode(IfK);
                           (yyval)->child[0] = (yyvsp[(3) - (7)]);
                           (yyval)->child[1] = (yyvsp[(5) - (7)]);
@@ -1677,7 +1679,7 @@ yyreduce:
     break;
 
   case 31:
-#line 181 "parser/parser.y"
+#line 183 "parser.y"
     { (yyval) = newStmtNode(WhileK);
                           (yyval)->child[0] = (yyvsp[(3) - (5)]);
                           (yyval)->child[1] = (yyvsp[(5) - (5)]);
@@ -1685,7 +1687,7 @@ yyreduce:
     break;
 
   case 32:
-#line 188 "parser/parser.y"
+#line 190 "parser.y"
     { (yyval) = newStmtNode(IfK);
                           (yyval)->child[0] = (yyvsp[(3) - (5)]);
                           (yyval)->child[1] = (yyvsp[(5) - (5)]);
@@ -1693,7 +1695,7 @@ yyreduce:
     break;
 
   case 33:
-#line 193 "parser/parser.y"
+#line 195 "parser.y"
     { (yyval) = newStmtNode(IfK);
                           (yyval)->child[0] = (yyvsp[(3) - (7)]);
                           (yyval)->child[1] = (yyvsp[(5) - (7)]);
@@ -1702,7 +1704,7 @@ yyreduce:
     break;
 
   case 34:
-#line 199 "parser/parser.y"
+#line 201 "parser.y"
     { (yyval) = newStmtNode(WhileK);
                           (yyval)->child[0] = (yyvsp[(3) - (5)]);
                           (yyval)->child[1] = (yyvsp[(5) - (5)]);
@@ -1710,19 +1712,19 @@ yyreduce:
     break;
 
   case 35:
-#line 206 "parser/parser.y"
+#line 208 "parser.y"
     { (yyval) = newStmtNode(ReturnK); ;}
     break;
 
   case 36:
-#line 208 "parser/parser.y"
+#line 210 "parser.y"
     { (yyval) = newStmtNode(ReturnK); 
                           (yyval)->child[0] = (yyvsp[(2) - (3)]);
                         ;}
     break;
 
   case 37:
-#line 214 "parser/parser.y"
+#line 216 "parser.y"
     { (yyval) = newExpNode(AtribK);
                           (yyval)->lineno = (yyvsp[(1) - (3)])->lineno;
                           (yyval)->child[0] = (yyvsp[(1) - (3)]);
@@ -1731,24 +1733,24 @@ yyreduce:
     break;
 
   case 38:
-#line 220 "parser/parser.y"
+#line 222 "parser.y"
     { (yyval) = (yyvsp[(1) - (1)]); ;}
     break;
 
   case 39:
-#line 224 "parser/parser.y"
+#line 226 "parser.y"
     { (yyval) = (yyvsp[(1) - (1)]); ;}
     break;
 
   case 40:
-#line 226 "parser/parser.y"
+#line 228 "parser.y"
     { (yyval) = (yyvsp[(1) - (4)]);
                           (yyval)->child[0] = (yyvsp[(3) - (4)]);
                         ;}
     break;
 
   case 41:
-#line 232 "parser/parser.y"
+#line 234 "parser.y"
     { (yyval) = (yyvsp[(2) - (3)]);
                           (yyval)->child[0] = (yyvsp[(1) - (3)]);
                           (yyval)->child[1] = (yyvsp[(3) - (3)]);
@@ -1756,54 +1758,54 @@ yyreduce:
     break;
 
   case 42:
-#line 237 "parser/parser.y"
+#line 239 "parser.y"
     { (yyval) = (yyvsp[(1) - (1)]); ;}
     break;
 
   case 43:
-#line 241 "parser/parser.y"
+#line 243 "parser.y"
     { (yyval) = newExpNode(OpK);
                           (yyval)->attr.op = MEN_IG_Q;
                         ;}
     break;
 
   case 44:
-#line 245 "parser/parser.y"
+#line 247 "parser.y"
     { (yyval) = newExpNode(OpK);
                           (yyval)->attr.op = MEN_Q;
                         ;}
     break;
 
   case 45:
-#line 249 "parser/parser.y"
+#line 251 "parser.y"
     { (yyval) = newExpNode(OpK);
                           (yyval)->attr.op = MAI_Q;
                         ;}
     break;
 
   case 46:
-#line 253 "parser/parser.y"
+#line 255 "parser.y"
     { (yyval) = newExpNode(OpK);
                           (yyval)->attr.op = MAI_IG_Q;
                         ;}
     break;
 
   case 47:
-#line 257 "parser/parser.y"
+#line 259 "parser.y"
     { (yyval) = newExpNode(OpK);
                           (yyval)->attr.op = IGL;
                         ;}
     break;
 
   case 48:
-#line 261 "parser/parser.y"
+#line 263 "parser.y"
     { (yyval) = newExpNode(OpK);
                           (yyval)->attr.op = DIF;
                         ;}
     break;
 
   case 49:
-#line 267 "parser/parser.y"
+#line 269 "parser.y"
     { (yyval) = (yyvsp[(2) - (3)]);
                           (yyval)->child[0] = (yyvsp[(1) - (3)]);
                           (yyval)->child[1] = (yyvsp[(3) - (3)]);
@@ -1811,26 +1813,26 @@ yyreduce:
     break;
 
   case 50:
-#line 272 "parser/parser.y"
+#line 274 "parser.y"
     { (yyval) = (yyvsp[(1) - (1)]); ;}
     break;
 
   case 51:
-#line 276 "parser/parser.y"
+#line 278 "parser.y"
     { (yyval) = newExpNode(OpK);
                           (yyval)->attr.op = SOM;
                         ;}
     break;
 
   case 52:
-#line 280 "parser/parser.y"
+#line 282 "parser.y"
     { (yyval) = newExpNode(OpK);
                           (yyval)->attr.op = SUB;
                         ;}
     break;
 
   case 53:
-#line 286 "parser/parser.y"
+#line 288 "parser.y"
     { (yyval) = (yyvsp[(2) - (3)]);
                           (yyval)->child[0] = (yyvsp[(1) - (3)]);
                           (yyval)->child[1] = (yyvsp[(3) - (3)]);
@@ -1838,46 +1840,46 @@ yyreduce:
     break;
 
   case 54:
-#line 291 "parser/parser.y"
+#line 293 "parser.y"
     { (yyval) = (yyvsp[(1) - (1)]); ;}
     break;
 
   case 55:
-#line 295 "parser/parser.y"
+#line 297 "parser.y"
     { (yyval) = newExpNode(OpK);
                           (yyval)->attr.op = MUL;
                         ;}
     break;
 
   case 56:
-#line 299 "parser/parser.y"
+#line 301 "parser.y"
     { (yyval) = newExpNode(OpK);
                           (yyval)->attr.op = DIV;
                         ;}
     break;
 
   case 57:
-#line 305 "parser/parser.y"
+#line 307 "parser.y"
     { (yyval) = (yyvsp[(2) - (3)]); ;}
     break;
 
   case 58:
-#line 307 "parser/parser.y"
+#line 309 "parser.y"
     { (yyval) = (yyvsp[(1) - (1)]); ;}
     break;
 
   case 59:
-#line 309 "parser/parser.y"
+#line 311 "parser.y"
     { (yyval) = (yyvsp[(1) - (1)]); ;}
     break;
 
   case 60:
-#line 311 "parser/parser.y"
+#line 313 "parser.y"
     { (yyval) = (yyvsp[(1) - (1)]); ;}
     break;
 
   case 61:
-#line 315 "parser/parser.y"
+#line 317 "parser.y"
     { (yyval) = (yyvsp[(1) - (4)]); 
                         (yyval)->kind.exp = AtivacaoK;
                         (yyval)->child[0] = (yyvsp[(3) - (4)]);
@@ -1885,17 +1887,17 @@ yyreduce:
     break;
 
   case 62:
-#line 322 "parser/parser.y"
+#line 324 "parser.y"
     { (yyval) = (yyvsp[(1) - (1)]); ;}
     break;
 
   case 63:
-#line 324 "parser/parser.y"
+#line 326 "parser.y"
     { (yyval) = NULL; ;}
     break;
 
   case 64:
-#line 328 "parser/parser.y"
+#line 330 "parser.y"
     { TreeNode * t = (yyvsp[(1) - (3)]);
                           if (t != NULL) {
                             while (t->sibling != NULL) t = t->sibling;
@@ -1908,13 +1910,13 @@ yyreduce:
     break;
 
   case 65:
-#line 338 "parser/parser.y"
+#line 340 "parser.y"
     { (yyval) = (yyvsp[(1) - (1)]); ;}
     break;
 
 
 /* Line 1267 of yacc.c.  */
-#line 1918 "parser/parser.tab.c"
+#line 1920 "parser.tab.c"
       default: break;
     }
   YY_SYMBOL_PRINT ("-> $$ =", yyr1[yyn], &yyval, &yyloc);
@@ -2128,10 +2130,11 @@ yyreturn:
 }
 
 
-#line 341 "parser/parser.y"
+#line 343 "parser.y"
 
 
 void yyerror(const char *s){
+  (void) s; /* mensagem do bison não usada: imprimimos o token */
   printf("ERRO SINTÁTICO: '%s' LINHA: %d\n", yytext, line);
   erros_sintaticos++;
 }
@@ -2149,8 +2152,14 @@ int main(int argc, char *argv[]){
   if (yyparse() == 0 && erros_lexicos == 0 && erros_sintaticos == 0) {
     printf("Analise sintatica concluida com sucesso.\n");
     printTree(finalTree);
+
+    buildSymtab(finalTree);
+    printSymTab(stdout);
+
+    if (erros_semanticos > 0) {
+      return 1;
+    }
   } else {
-    printf("Analise sintatica finalizou com %d erros lexicos e %d erros sintaticos.\n",erros_lexicos, erros_sintaticos);
     return 1;
   }
 

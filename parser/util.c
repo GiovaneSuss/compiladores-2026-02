@@ -146,6 +146,17 @@ static void printSpaces(void)
         printf(" ");
 }
 
+static const char * nomeTipo(ExpType t)
+{
+    switch (t)
+    {
+    case Integer: return "int";
+    case Void:    return "void";
+    case Boolean: return "bool";
+    default:      return "?";
+    }
+}
+
 void printTree(TreeNode * tree)
 {
     int i;
@@ -204,19 +215,19 @@ void printTree(TreeNode * tree)
             switch (tree->kind.decl)
             {
             case VarK:
-                printf("Declaração de variável: %s\n", tree->attr.name);
+                printf("Declaração de variável: %s (%s)\n", tree->attr.name, nomeTipo(tree->type));
                 break;
             case VetorK:
-                printf("Declaração de vetor: %s\n", tree->attr.name);
+                printf("Declaração de vetor: %s (%s)\n", tree->attr.name, nomeTipo(tree->type));
                 break;
             case FunK:
-                printf("Declaração de função: %s\n", tree->attr.name);
+                printf("Declaração de função: %s (%s)\n", tree->attr.name,nomeTipo(tree->type));
                 break;
             case ParamK:
-                printf("Declaração de parâmetro: %s\n", tree->attr.name);
+                printf("Declaração de parâmetro: %s (%s)\n", tree->attr.name, nomeTipo(tree->type));
                 break;
             case ParamVetorK:
-                printf("Declaração de parâmetro vetor: %s\n", tree->attr.name);
+                printf("Declaração de parâmetro vetor: %s (%s)\n", tree->attr.name, nomeTipo(tree->type));
                 break;
             default:
                 printf("Tipo de nó desconhecido\n");
