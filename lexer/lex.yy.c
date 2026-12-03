@@ -821,7 +821,7 @@ case 10:
 /* rule 10 can match eol */
 YY_RULE_SETUP
 #line 32 "lexer.l"
-{ int i; printf("ERRO LÉXICO: comentário não fechado LINHA: %d\n", line); erros_lexicos++;
+{ int i; printf("ERRO LÉXICO: /* LINHA: %d\n", line); erros_lexicos++;
                                for (i = 0; yytext[i]; i++) if (yytext[i] == '\n') line++; }
 	YY_BREAK
 case 11:
@@ -933,7 +933,7 @@ YY_RULE_SETUP
 case 32:
 YY_RULE_SETUP
 #line 58 "lexer.l"
-{ printf("ERRO LÉXICO: caractere inválido '%s' LINHA: %d\n", yytext, line); erros_lexicos++;};
+{ printf("ERRO LÉXICO: %s LINHA: %d\n", yytext, line); erros_lexicos++;};
 	YY_BREAK
 case 33:
 YY_RULE_SETUP

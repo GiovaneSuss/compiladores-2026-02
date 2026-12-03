@@ -29,7 +29,7 @@ LETRA [a-zA-Z]
                               return NUM; }
 
 "/*"([^*]|\*+[^*/])*\*+"/"   { int i; for (i = 0; yytext[i]; i++) if (yytext[i] == '\n') line++; }
-"/*"([^*]|\*+[^*/])*         { int i; printf("ERRO LÉXICO: comentário não fechado LINHA: %d\n", line); erros_lexicos++;
+"/*"([^*]|\*+[^*/])*         { int i; printf("ERRO LÉXICO: /* LINHA: %d\n", line); erros_lexicos++;
                                for (i = 0; yytext[i]; i++) if (yytext[i] == '\n') line++; }
 
 
@@ -55,7 +55,7 @@ LETRA [a-zA-Z]
 \n              { line++; };
 [ \t\r]+        /* ignora espacos e tabs */
 
-.           { printf("ERRO LÉXICO: caractere inválido '%s' LINHA: %d\n", yytext, line); erros_lexicos++;};
+.           { printf("ERRO LÉXICO: %s LINHA: %d\n", yytext, line); erros_lexicos++;};
 
 %%
 
