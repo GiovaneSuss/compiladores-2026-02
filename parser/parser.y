@@ -70,6 +70,8 @@ var_declaracao     : tipo_especificador ID PEV
                           $$->attr.name = $2->attr.name;
                           $$->child[0] = $4;
                         }
+                   | tipo_especificador error PEV
+                        { yyerrok; $$ = NULL; }
                    ;
 
 tipo_especificador : INT
