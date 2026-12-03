@@ -3,6 +3,8 @@
 #include <stdlib.h>
 
 #include "util.h"
+#include "../semantico/symtab.h"
+#include "../semantico/analyze.h"
 
 int yylex(void);
 void yyerror(const char *s);
@@ -341,6 +343,7 @@ arg_lista          : arg_lista VIR expressao
 %%
 
 void yyerror(const char *s){
+  (void) s; /* mensagem do bison não usada: imprimimos o token */
   printf("ERRO SINTÁTICO: '%s' LINHA: %d\n", yytext, line);
   erros_sintaticos++;
 }
@@ -358,8 +361,14 @@ int main(int argc, char *argv[]){
   if (yyparse() == 0 && erros_lexicos == 0 && erros_sintaticos == 0) {
     printf("Analise sintatica concluida com sucesso.\n");
     printTree(finalTree);
+
+    buildSymtab(finalTree);
+    printSymTab(stdout);
+
+    if (erros_semanticos > 0) {
+      return 1;
+    }
   } else {
-    printf("Analise sintatica finalizou com %d erros lexicos e %d erros sintaticos.\n",erros_lexicos, erros_sintaticos);
     return 1;
   }
 
