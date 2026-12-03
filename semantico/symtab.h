@@ -14,6 +14,7 @@ typedef struct BucketListRec {
     DeclKind idkind;
     ExpType type;
     LineList lines;
+    TreeNode * params;
     struct BucketListRec * next;
 } * BucketList;
 

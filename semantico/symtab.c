@@ -83,6 +83,7 @@ void st_insert(char * name, char * scope, DeclKind idkind, ExpType type, int lin
     b->idkind = idkind;
     b->type = type;
     b->lines = NULL;
+    b->params = NULL;
     st_add_line(b, lineno);
 
     int h = hash(name);

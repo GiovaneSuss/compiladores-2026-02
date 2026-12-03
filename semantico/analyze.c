@@ -3,6 +3,8 @@
 #include "analyze.h"
 #include "symtab.h"
 
+#include "../parser/util.h"
+
 int erros_semanticos = 0;
 
 static char * escopoAtual = "global";
@@ -46,6 +48,7 @@ static void analisaDecl(TreeNode * t){
                 erroSemantico(t->attr.name, t->lineno);
             else
                 st_insert(t->attr.name, "global", FunK, t->type, t->lineno);
+                st_lookup_scope(t->attr.name, "global")->params = t->child[0];  //lista de parâmetros
 
             //entra no escopo da função: parâmetros e corpo
             escopoAtual = t->attr.name;
@@ -108,6 +111,8 @@ static void analisaStmt(TreeNode * t){
 
 static void analisaExp(TreeNode * t){
     BucketList b;
+    TreeNode * p;
+    TreeNode * a;
     int i;
 
     switch (t->kind.exp){
@@ -145,10 +150,22 @@ static void analisaExp(TreeNode * t){
             }
             st_add_line(b, t->lineno);
             t->type = b->type;
-            //argumento não pode ser resultado de função void
-            for (TreeNode * a = t->child[0]; a != NULL; a = a->sibling)
+            //confere cada argumento com o parâmetro correspondente
+            p = b->params;
+            a = t->child[0];
+            while (p != NULL && a != NULL){
                 if (a->type == Void)
+                    //argumento não pode ser resultado de função void
                     erroSemantico(nomeExp(a), a->lineno);
+                else if ((p->kind.decl == ParamVetorK) != ehVetorSemIndice(a))
+                    //vetor passado para int, ou int passado para vetor
+                    erroSemantico(t->attr.name, a->lineno);
+                p = p->sibling;
+                a = a->sibling;
+            }
+            //sobrou parâmetro ou argumento: quantidade diferente
+            if (p != NULL || a != NULL)
+                erroSemantico(t->attr.name, t->lineno);
             break;
 
         case OpK:
@@ -190,6 +207,11 @@ void buildSymtab(TreeNode * syntaxTree){
     //funções pré-definidas da linguagem C-
     st_insert("input",  "global", FunK, Integer, 0);
     st_insert("output", "global", FunK, Void,    0);
+    //output recebe um parâmetro int: void output(int x)
+    TreeNode * x = newDeclNode(ParamK);
+    x->type = Integer;
+    x->attr.name = "x";
+    st_lookup_scope("output", "global")->params = x;
 
     analisaLista(syntaxTree);
 
