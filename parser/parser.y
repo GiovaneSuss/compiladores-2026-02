@@ -51,6 +51,10 @@ declaracao         : var_declaracao
                         { $$ = $1; }
                    | fun_declaracao
                         { $$ = $1; }
+                   | error PEV
+                        { yyerrok; $$ = NULL; }
+                   | error CHV_DIR
+                        { yyerrok; $$ = NULL; }
                    ;
 
 var_declaracao     : tipo_especificador ID PEV
@@ -169,6 +173,8 @@ expressao_decl     : expressao PEV
 
 stmt_fechado       : expressao_decl
                         { $$ = $1; }
+                   | error PEV
+                        { yyerrok; $$ = NULL; }
                    | composto_decl
                         { $$ = $1; }
                    | retorno_decl
